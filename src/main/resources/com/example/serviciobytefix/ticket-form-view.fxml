@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.serviciobytefix.controller.TicketFormController"
+      stylesheets="@estilos.css" spacing="12" prefWidth="860">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Registrar ticket de soporte" styleClass="titulo-ventana"/>
+
+    <HBox spacing="28">
+        <VBox spacing="10" prefWidth="430" minWidth="430">
+            <Label text="Datos del ticket" styleClass="titulo-seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="145"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Tipo de equipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="NT-100234 / SM-100234"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Marca" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Modelo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtModelo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Falla reportada" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtFalla" promptText="Describe la falla del equipo"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Estado" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEstado" maxWidth="Infinity"
+                          GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos de Notebook / Computador" styleClass="titulo-seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="145"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Memoria RAM (GB)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMemoria" promptText="Entre 4 y 128"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="¿Requiere respaldo?" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbRespaldo" promptText="Seleccione Sí o No" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos de Smartphone / Tablet" styleClass="titulo-seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="145"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Almacenamiento (GB)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAlmacenamiento" promptText="Entre 32 y 1024"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Estado de pantalla" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEstadoPantalla" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="Cliente" styleClass="titulo-seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Cliente registrado" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbCliente" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <CheckBox fx:id="chkClienteNuevo" text="Registrar un cliente nuevo"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRut" promptText="12345678-5"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombreCliente" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Correo electrónico" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCorreo" promptText="nombre@dominio.cl"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+    </HBox>
+
+    <Separator/>
+    <HBox spacing="8">
+        <Button fx:id="btnGuardar" text="Guardar" defaultButton="true" prefWidth="150" onAction="#onGuardar"/>
+        <Button text="Cancelar" styleClass="boton-secundario" cancelButton="true" onAction="#onCancelar"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="36" wrapText="true"/>
+</VBox>

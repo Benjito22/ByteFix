@@ -1,6 +1,5 @@
-package com.example.serviciobytefix.Model;
+package com.example.serviciobytefix.model;
 
 public interface Garantizable {
-
-    void calculoGarantiaPostReparacion();
+    int calcularDiasGarantia();
 }
